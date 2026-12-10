@@ -1,0 +1,28 @@
+{
+  "name": "pathcraft",
+  "owner": {
+    "name": "Jinhan Han (pathcraft - Path Creator)",
+    "email": "hanjinhan89@gmail.com"
+  },
+  "metadata": {
+    "description": "Plugins by pathcraft - Path Creator.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "living-documentation",
+      "source": "./",
+      "description": "Domain-Driven Design Ubiquitous Language and Living Glossary guide for Claude, with English and Korean skills. Helps teams establish, embed, and evolve a shared domain vocabulary across conversations, code, tests, and living documentation.",
+      "version": "1.0.0",
+      "author": {
+        "name": "Jinhan Han (pathcraft - Path Creator)",
+        "email": "hanjinhan89@gmail.com"
+      },
+      "homepage": "https://github.com/Jinhan-Han-Jeremy/living-documentation",
+      "repository": "https://github.com/Jinhan-Han-Jeremy/living-documentation",
+      "license": "MIT",
+      "keywords": ["living-documentation", "ubiquitous-language", "domain-driven-design", "glossary", "software-architecture"],
+      "category": "productivity"
+    }
+  ]
+}
