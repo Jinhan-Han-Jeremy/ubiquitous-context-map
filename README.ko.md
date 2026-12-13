@@ -1,6 +1,6 @@
 # Living Documentation (Ubiquitous Language & Context Map)
 
-[English README](README.md)
+[English](README.md) | **한국어** | [简体中文](README.zh-CN.md) | [繁體中文（台灣）](README.zh-TW.md) | [日本語](README.ja.md)
 
 도메인 주도 설계(DDD)의 **유비쿼터스 언어(Ubiquitous Language)**부터 **바운디드 컨텍스트(Bounded Context)**, **컨텍스트 맵(Context Map)**까지 단계별로 생성하고 지속적으로 갱신하는 살아 있는 문서(Living Documentation) 스킬 패키지입니다. **Claude (Claude Code), GPT (Codex), Gemini (Gemini CLI · Antigravity), Qwen (Qwen Code)** 및 웹 채팅 환경에서 모두 동일하게 사용할 수 있습니다.
 
@@ -28,8 +28,11 @@
 | `ubiquitous-language-en` | 영어 | Project description, PRD, codebase *(richer output with Event Storming)* | `terminology-manual/ubiquitous_language.md` — English version of the above |
 | `bounded-contexts-and-context-map-ko` | 한국어 | `ubiquitous_language.md`와 도메인 이름 목록 (+ 프로젝트 설명) | `terminology-manual/bounded-contexts-and-context-map-ko.md` — Bounded Context 경계, 서브도메인 분류, 9가지 패턴 기반 As-Is / To-Be Context Map |
 | `bounded-contexts-and-context-map-en` | 영어 | `ubiquitous_language.md` and domain names (+ project description) | `terminology-manual/bounded-contexts-and-context-map-en.md` — English version of the above |
+| `ubiquitous-language-zh-cn` / `bounded-contexts-and-context-map-zh-cn` | 중국어 간체 (简体中文) | 프로젝트 설명 / 이벤트 스토밍 → `ubiquitous_language.md` | 중국 본토 개발자 스타일 (`统一语言`, `限界上下文`, `防腐层` 등) |
+| `ubiquitous-language-zh-tw` / `bounded-contexts-and-context-map-zh-tw` | 대만 번체 (繁體中文) | 프로젝트 설명 / 이벤트 스토밍 → `ubiquitous_language.md` | 대만 개발자 스타일 (`通用語言`, `值物件`, `共享核心`, `程式碼庫` 등) |
+| `ubiquitous-language-ja` / `bounded-contexts-and-context-map-ja` | 일본어 (日本語) | 프로젝트 설명 / 이벤트 스토밍 → `ubiquitous_language.md` | 일본 개발자 스타일 (`ユビキタス言語`, `境界づけられたコンテキスト`, `腐敗防止層` 등) |
 
-> 각 스킬은 `-ko`와 `-en`이 동일한 절차와 품질 기준을 따르며, 언어만 다릅니다.
+> 5개 언어 버전(`-ko`, `-en`, `-zh-cn`, `-zh-tw`, `-ja`)은 동일한 절차와 품질 기준을 따르며, 언어와 각 지역 개발자 표준 용어만 다릅니다.
 
 ## 스킬별 상세 역할
 

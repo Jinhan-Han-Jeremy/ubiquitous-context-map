@@ -1,6 +1,6 @@
 # Living Documentation (Ubiquitous Language & Context Map)
 
-[한국어 README](README.ko.md)
+**English** | [한국어](README.ko.md) | [简体中文](README.zh-CN.md) | [繁體中文（台灣）](README.zh-TW.md) | [日本語](README.ja.md)
 
 A Domain-Driven Design (DDD) Living Documentation skill package that helps teams progress cleanly from **Ubiquitous Language** to **Bounded Contexts** and **Context Mapping**, keeping documentation continuously aligned with the evolving codebase. Works across **Claude (Claude Code), GPT (Codex), Gemini (Gemini CLI & Antigravity), Qwen (Qwen Code)**, and web chat assistants.
 
@@ -28,8 +28,11 @@ Domain experts, PMs, and developers share a single vocabulary for planning discu
 | `ubiquitous-language-ko` | Korean (한국어) | 프로젝트 설명, PRD, 코드베이스 *(이벤트 스토밍 포함 시 더 정교하게 생성)* | `terminology-manual/ubiquitous_language.md` — Korean version of the above |
 | `bounded-contexts-and-context-map-en` | English | `ubiquitous_language.md` and finalized domain names (+ project context) | `terminology-manual/bounded-contexts-and-context-map-en.md` — Bounded Context specs, subdomain classification, and As-Is / To-Be Context Map across 9 DDD patterns |
 | `bounded-contexts-and-context-map-ko` | Korean (한국어) | `ubiquitous_language.md` 및 도메인 이름 목록 (+ 프로젝트 설명) | `terminology-manual/bounded-contexts-and-context-map-ko.md` — Korean version of the above |
+| `ubiquitous-language-zh-cn` / `bounded-contexts-and-context-map-zh-cn` | Simplified Chinese (简体中文) | Project description / Event Storming → `ubiquitous_language.md` | Mainland Chinese developer-idiomatic versions (`统一语言`, `限界上下文`, `防腐层`, etc.) |
+| `ubiquitous-language-zh-tw` / `bounded-contexts-and-context-map-zh-tw` | Traditional Chinese (繁體中文·台灣) | Project description / Event Storming → `ubiquitous_language.md` | Taiwanese developer-idiomatic versions (`通用語言`, `值物件`, `共享核心`, `程式碼庫`, etc.) |
+| `ubiquitous-language-ja` / `bounded-contexts-and-context-map-ja` | Japanese (日本語) | Project description / Event Storming → `ubiquitous_language.md` | Japanese developer-idiomatic versions (`ユビキタス言語`, `境界づけられたコンテキスト`, `腐敗防止層`, etc.) |
 
-> Each `-en` and `-ko` pair follows the same workflow and quality standards; only the language differs.
+> All 5 language variants (`-en`, `-ko`, `-zh-cn`, `-zh-tw`, `-ja`) follow the same workflow and quality standards; only the language and regional engineering terminology differ.
 
 ## What Each Skill Produces
 
