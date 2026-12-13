@@ -1,8 +1,8 @@
-# Living Documentation for Claude
+# Living Documentation (Ubiquitous Language & Context Map)
 
 [English README](README.md)
 
-도메인 주도 설계(DDD)의 **유비쿼터스 언어(Ubiquitous Language)**부터 **바운디드 컨텍스트(Bounded Context)**, **컨텍스트 맵(Context Map)**까지 단계별로 생성하고 지속적으로 갱신하는 살아 있는 문서(Living Documentation) 플러그인입니다.
+도메인 주도 설계(DDD)의 **유비쿼터스 언어(Ubiquitous Language)**부터 **바운디드 컨텍스트(Bounded Context)**, **컨텍스트 맵(Context Map)**까지 단계별로 생성하고 지속적으로 갱신하는 살아 있는 문서(Living Documentation) 스킬 패키지입니다. **Claude (Claude Code), GPT (Codex), Gemini (Gemini CLI · Antigravity), Qwen (Qwen Code)** 및 웹 채팅 환경에서 모두 동일하게 사용할 수 있습니다.
 
 도메인 전문가·PM·개발자가 번역 없이 같은 어휘로 기획을 논의하고, 그 어휘를 그대로 도메인 경계와 아키텍처 설계까지 연결할 수 있도록 돕습니다.
 
@@ -49,34 +49,87 @@
 
 ## 설치
 
+이 스킬은 표준 `SKILL.md` 형식으로 작성되어 **Claude, GPT(Codex), Gemini(CLI · Antigravity), Qwen** 모두에서 동작합니다.
+
+### 1. `npx` (`skills` CLI)로 한 번에 설치 (가장 추천)
+
+별도 npm 패키지 배포 없이 GitHub 저장소에서 바로 설치됩니다.
+
+**Claude · GPT(Codex) · Gemini(CLI/Antigravity) · Qwen 한 번에 글로벌 설치:**
+
+```bash
+npx -y skills add Jinhan-Han-Jeremy/ubiquitous-context-map -g -a claude-code codex gemini-cli antigravity qwen-code -s "*" --copy -y
+```
+
+**에이전트별 개별 설치 명령어:**
+
+| 플랫폼 / 모델 | 에이전트 ID | 글로벌 설치 명령어 | 설치 경로 |
+|---|---|---|---|
+| **Claude** (Claude Code) | `claude-code` | `npx -y skills add Jinhan-Han-Jeremy/ubiquitous-context-map -g -a claude-code -s "*" --copy -y` | `~/.claude/skills/` |
+| **GPT** (OpenAI Codex CLI) | `codex` | `npx -y skills add Jinhan-Han-Jeremy/ubiquitous-context-map -g -a codex -s "*" --copy -y` | `~/.codex/skills/` |
+| **Gemini** (Gemini CLI · Antigravity) | `gemini-cli`, `antigravity` | `npx -y skills add Jinhan-Han-Jeremy/ubiquitous-context-map -g -a gemini-cli antigravity -s "*" --copy -y` | `~/.agents/skills/`, `~/.gemini/config/skills/` |
+| **Qwen** (Qwen Code CLI) | `qwen-code` | `npx -y skills add Jinhan-Han-Jeremy/ubiquitous-context-map -g -a qwen-code -s "*" --copy -y` | `~/.qwen/skills/` |
+
+**한국어 스킬만(또는 영어 스킬만) 선택 설치:**
+
+```bash
+# 한국어 스킬만 설치 (원하는 -a 에이전트 지정)
+npx -y skills add Jinhan-Han-Jeremy/ubiquitous-context-map -g -a claude-code codex gemini-cli antigravity qwen-code -s ubiquitous-language-ko bounded-contexts-and-context-map-ko --copy -y
+
+# 영어 스킬만 설치
+npx -y skills add Jinhan-Han-Jeremy/ubiquitous-context-map -g -a claude-code codex gemini-cli antigravity qwen-code -s ubiquitous-language-en bounded-contexts-and-context-map-en --copy -y
+```
+
+> 현재 프로젝트에만 설치하려면 `-g`를 빼고 실행하세요. 추후 업데이트는 `npx skills update -g`로 진행합니다.
+
+### 2. Claude Code 플러그인으로 설치
+
 **Claude 플러그인 디렉토리에서** (등록 후): `living-documentation`을 검색해 설치합니다.
 
 **이 저장소에서** (Claude Code):
 
 ```text
-/plugin marketplace add Jinhan-Han-Jeremy/living-documentation
+/plugin marketplace add Jinhan-Han-Jeremy/ubiquitous-context-map
 /plugin install living-documentation@pathcraft
 ```
 
-**로컬 테스트** (저장소 루트에서):
+### 3. 웹 채팅 (ChatGPT · Claude.ai · Gemini 웹 · Qwen Chat)에서 CLI 없이 쓰기
+
+CLI를 쓰지 않는 환경에서는 아래 `SKILL.md` 파일을 다운로드해 **Custom GPT / Claude Project / Gemini Gem / Qwen 지침**에 업로드하거나 채팅창에 첨부한 뒤 프로젝트 설명을 입력하면 동일하게 마크다운 문서를 생성해 줍니다.
+- 1단계: `skills/ubiquitous-language-ko/SKILL.md` *(영어: `ubiquitous-language-en/SKILL.md`)*
+- 2단계: `skills/bounded-contexts-and-context-map-ko/SKILL.md` *(영어: `bounded-contexts-and-context-map-en/SKILL.md`)*
+
+### 4. Git 클론 후 로컬 테스트
 
 ```bash
+git clone https://github.com/Jinhan-Han-Jeremy/ubiquitous-context-map.git
+cd ubiquitous-context-map
 claude --plugin-dir .
 claude plugin validate .
 ```
 
 ## 사용법
 
+### 플랫폼별 호출 방식
+
+| 플랫폼 | 호출 방식 |
+|---|---|
+| **Claude Code / Gemini CLI / Antigravity / Qwen Code** | 채팅창에서 `/ubiquitous-language-ko` → `/bounded-contexts-and-context-map-ko` 입력 (또는 아래 자연어 프롬프트로 호출) |
+| **GPT (OpenAI Codex CLI)** | `$ubiquitous-language-ko` → `$bounded-contexts-and-context-map-ko` 입력 (또는 스킬명을 언급해 자연어로 요청) |
+| **웹 채팅 (ChatGPT · Claude.ai · Gemini · Qwen)** | `SKILL.md` 파일을 첨부하고 아래 1단계·2단계 프롬프트와 프로젝트 설명을 함께 입력 *(파일 저장 도구가 없으면 복사 가능한 완성 마크다운으로 출력)* |
+
 ### 1단계: 유비쿼터스 언어 · 도메인 이름 · 애그리거트 만들기
 ```text
-아래 프로젝트 설명과 이벤트 스토밍 결과를 바탕으로 ubiquitous-language-ko 스킬을 사용해
-유비쿼터스 언어, 추천 도메인 이름, 애그리거트를 정리해 줘.
+/ubiquitous-language-ko
+아래 프로젝트 설명과 이벤트 스토밍 결과를 바탕으로 유비쿼터스 언어, 추천 도메인 이름,
+애그리거트를 정리해서 terminology-manual/ubiquitous_language.md로 만들어 줘.
 ```
 
 ### 2단계: 바운디드 컨텍스트 & 컨텍스트 맵 만들기
 ```text
+/bounded-contexts-and-context-map-ko
 생성된 terminology-manual/ubiquitous_language.md와 도메인 이름들을 참고해서
-bounded-contexts-and-context-map-ko 스킬로 Bounded Context와 Context Map을 만들어 줘.
+Bounded Context와 As-Is / To-Be Context Map을 만들어 줘.
 ```
 
 ## 개인정보
