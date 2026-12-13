@@ -2,7 +2,7 @@
 
 [English](README.md) | **한국어** | [简体中文](README.zh-CN.md) | [繁體中文（台灣）](README.zh-TW.md) | [日本語](README.ja.md)
 
-도메인 주도 설계(DDD)의 **유비쿼터스 언어(Ubiquitous Language)**부터 **바운디드 컨텍스트(Bounded Context)**, **컨텍스트 맵(Context Map)**까지 단계별로 생성하고 지속적으로 갱신하는 살아 있는 문서(Living Documentation) 스킬 패키지입니다. **Claude (Claude Code), GPT (Codex), Gemini (Gemini CLI · Antigravity), Qwen (Qwen Code)** 및 웹 채팅 환경에서 모두 동일하게 사용할 수 있습니다.
+도메인 주도 설계(DDD)의 **유비쿼터스 언어(Ubiquitous Language)**부터 **바운디드 컨텍스트(Bounded Context)**, **컨텍스트 맵(Context Map)**까지 단계별로 생성하고 지속적으로 갱신하는 살아 있는 문서(Living Documentation) 스킬 패키지입니다. **Claude (Claude Code), GPT (Codex), Gemini (Gemini CLI · Antigravity), Meta Muse (Muse · Muse Code)** 및 웹 채팅 환경에서 모두 동일하게 사용할 수 있습니다.
 
 도메인 전문가·PM·개발자가 번역 없이 같은 어휘로 기획을 논의하고, 그 어휘를 그대로 도메인 경계와 아키텍처 설계까지 연결할 수 있도록 돕습니다.
 
@@ -52,35 +52,35 @@
 
 ## 설치
 
-이 스킬은 표준 `SKILL.md` 형식으로 작성되어 **Claude, GPT(Codex), Gemini(CLI · Antigravity), Qwen** 모두에서 동작합니다.
+이 스킬은 표준 `SKILL.md` 형식으로 작성되어 **Claude, GPT(Codex), Gemini(CLI · Antigravity), Meta Muse** 모두에서 동작합니다.
 
-### 1. `npx` (`skills` CLI)로 한 번에 설치 (가장 추천)
+### 1. `npx` (`skills` CLI) 및 플랫폼별 설치 (가장 추천)
 
 별도 npm 패키지 배포 없이 GitHub 저장소에서 바로 설치됩니다.
 
-**Claude · GPT(Codex) · Gemini(CLI/Antigravity) · Qwen 한 번에 글로벌 설치:**
+**Claude · GPT(Codex) · Gemini(CLI/Antigravity) 한 번에 글로벌 설치:**
 
 ```bash
-npx -y skills add Jinhan-Han-Jeremy/ubiquitous-context-map -g -a claude-code codex gemini-cli antigravity qwen-code -s "*" --copy -y
+npx -y skills add Jinhan-Han-Jeremy/ubiquitous-context-map -g -a claude-code codex gemini-cli antigravity -s "*" --copy -y
 ```
 
-**에이전트별 개별 설치 명령어:**
+**플랫폼별 설치 방법:**
 
-| 플랫폼 / 모델 | 에이전트 ID | 글로벌 설치 명령어 | 설치 경로 |
-|---|---|---|---|
-| **Claude** (Claude Code) | `claude-code` | `npx -y skills add Jinhan-Han-Jeremy/ubiquitous-context-map -g -a claude-code -s "*" --copy -y` | `~/.claude/skills/` |
-| **GPT** (OpenAI Codex CLI) | `codex` | `npx -y skills add Jinhan-Han-Jeremy/ubiquitous-context-map -g -a codex -s "*" --copy -y` | `~/.codex/skills/` |
-| **Gemini** (Gemini CLI · Antigravity) | `gemini-cli`, `antigravity` | `npx -y skills add Jinhan-Han-Jeremy/ubiquitous-context-map -g -a gemini-cli antigravity -s "*" --copy -y` | `~/.agents/skills/`, `~/.gemini/config/skills/` |
-| **Qwen** (Qwen Code CLI) | `qwen-code` | `npx -y skills add Jinhan-Han-Jeremy/ubiquitous-context-map -g -a qwen-code -s "*" --copy -y` | `~/.qwen/skills/` |
+| 플랫폼 / 모델 | 설치 명령어 또는 방법 | 설치 경로 |
+|---|---|---|
+| **Claude** (Claude Code) | `npx -y skills add Jinhan-Han-Jeremy/ubiquitous-context-map -g -a claude-code -s "*" --copy -y` | `~/.claude/skills/` |
+| **GPT** (OpenAI Codex CLI) | `npx -y skills add Jinhan-Han-Jeremy/ubiquitous-context-map -g -a codex -s "*" --copy -y` | `~/.codex/skills/` |
+| **Gemini** (Gemini CLI · Antigravity) | `npx -y skills add Jinhan-Han-Jeremy/ubiquitous-context-map -g -a gemini-cli antigravity -s "*" --copy -y` | `~/.agents/skills/`, `~/.gemini/config/skills/` |
+| **Meta Muse** (Muse · Muse Code) | `skills/<스킬명>/SKILL.md`를 Muse 워크스페이스(`~/workspace/skills/<스킬명>/SKILL.md`)에 복사하거나, Muse 채팅창에 `SKILL.md`를 붙여 넣고 *"앞으로 이 작업에 이 스킬을 기억해 줘"*라고 지시 | `~/workspace/skills/` *(또는 `~/workspace/custom-skills/`)* |
 
 **한국어 스킬만(또는 영어 스킬만) 선택 설치:**
 
 ```bash
-# 한국어 스킬만 설치 (원하는 -a 에이전트 지정)
-npx -y skills add Jinhan-Han-Jeremy/ubiquitous-context-map -g -a claude-code codex gemini-cli antigravity qwen-code -s ubiquitous-language-ko bounded-contexts-and-context-map-ko --copy -y
+# 한국어 스킬만 설치
+npx -y skills add Jinhan-Han-Jeremy/ubiquitous-context-map -g -a claude-code codex gemini-cli antigravity -s ubiquitous-language-ko bounded-contexts-and-context-map-ko --copy -y
 
 # 영어 스킬만 설치
-npx -y skills add Jinhan-Han-Jeremy/ubiquitous-context-map -g -a claude-code codex gemini-cli antigravity qwen-code -s ubiquitous-language-en bounded-contexts-and-context-map-en --copy -y
+npx -y skills add Jinhan-Han-Jeremy/ubiquitous-context-map -g -a claude-code codex gemini-cli antigravity -s ubiquitous-language-en bounded-contexts-and-context-map-en --copy -y
 ```
 
 > 현재 프로젝트에만 설치하려면 `-g`를 빼고 실행하세요. 추후 업데이트는 `npx skills update -g`로 진행합니다.
@@ -96,9 +96,9 @@ npx -y skills add Jinhan-Han-Jeremy/ubiquitous-context-map -g -a claude-code cod
 /plugin install living-documentation@pathcraft
 ```
 
-### 3. 웹 채팅 (ChatGPT · Claude.ai · Gemini 웹 · Qwen Chat)에서 CLI 없이 쓰기
+### 3. 웹 채팅 (ChatGPT · Claude.ai · Gemini 웹 · Meta Muse 웹/앱)에서 CLI 없이 쓰기
 
-CLI를 쓰지 않는 환경에서는 아래 `SKILL.md` 파일을 다운로드해 **Custom GPT / Claude Project / Gemini Gem / Qwen 지침**에 업로드하거나 채팅창에 첨부한 뒤 프로젝트 설명을 입력하면 동일하게 마크다운 문서를 생성해 줍니다.
+CLI를 쓰지 않는 환경에서는 아래 `SKILL.md` 파일을 다운로드해 **Custom GPT / Claude Project / Gemini Gem / Meta Muse 채팅**에 업로드·붙여넣기한 뒤 프로젝트 설명을 입력하면 동일하게 마크다운 문서를 생성해 줍니다.
 - 1단계: `skills/ubiquitous-language-ko/SKILL.md` *(영어: `ubiquitous-language-en/SKILL.md`)*
 - 2단계: `skills/bounded-contexts-and-context-map-ko/SKILL.md` *(영어: `bounded-contexts-and-context-map-en/SKILL.md`)*
 
@@ -117,9 +117,9 @@ claude plugin validate .
 
 | 플랫폼 | 호출 방식 |
 |---|---|
-| **Claude Code / Gemini CLI / Antigravity / Qwen Code** | 채팅창에서 `/ubiquitous-language-ko` → `/bounded-contexts-and-context-map-ko` 입력 (또는 아래 자연어 프롬프트로 호출) |
+| **Claude Code / Gemini CLI / Antigravity / Meta Muse** | 채팅창에서 `/ubiquitous-language-ko` → `/bounded-contexts-and-context-map-ko` 입력 (또는 아래 자연어 프롬프트로 호출) |
 | **GPT (OpenAI Codex CLI)** | `$ubiquitous-language-ko` → `$bounded-contexts-and-context-map-ko` 입력 (또는 스킬명을 언급해 자연어로 요청) |
-| **웹 채팅 (ChatGPT · Claude.ai · Gemini · Qwen)** | `SKILL.md` 파일을 첨부하고 아래 1단계·2단계 프롬프트와 프로젝트 설명을 함께 입력 *(파일 저장 도구가 없으면 복사 가능한 완성 마크다운으로 출력)* |
+| **웹 채팅 (ChatGPT · Claude.ai · Gemini · Meta Muse)** | `SKILL.md` 파일을 첨부·붙여넣기하고 아래 1단계·2단계 프롬프트와 프로젝트 설명을 함께 입력 *(파일 저장 도구가 없으면 복사 가능한 완성 마크다운으로 출력)* |
 
 ### 1단계: 유비쿼터스 언어 · 도메인 이름 · 애그리거트 만들기
 ```text

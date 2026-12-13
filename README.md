@@ -2,7 +2,7 @@
 
 **English** | [한국어](README.ko.md) | [简体中文](README.zh-CN.md) | [繁體中文（台灣）](README.zh-TW.md) | [日本語](README.ja.md)
 
-A Domain-Driven Design (DDD) Living Documentation skill package that helps teams progress cleanly from **Ubiquitous Language** to **Bounded Contexts** and **Context Mapping**, keeping documentation continuously aligned with the evolving codebase. Works across **Claude (Claude Code), GPT (Codex), Gemini (Gemini CLI & Antigravity), Qwen (Qwen Code)**, and web chat assistants.
+A Domain-Driven Design (DDD) Living Documentation skill package that helps teams progress cleanly from **Ubiquitous Language** to **Bounded Contexts** and **Context Mapping**, keeping documentation continuously aligned with the evolving codebase. Works across **Claude (Claude Code), GPT (Codex), Gemini (Gemini CLI & Antigravity), Meta Muse (Muse / Muse Code)**, and web chat assistants.
 
 Domain experts, PMs, and developers share a single vocabulary for planning discussions, and then carry that exact vocabulary directly into domain boundaries and system architecture.
 
@@ -52,35 +52,35 @@ Takes the Ubiquitous Language and domain names produced in Step 1 to generate an
 
 ## Installation
 
-These skills follow the standard `SKILL.md` format and run across **Claude, GPT (Codex), Gemini (CLI & Antigravity), and Qwen**.
+These skills follow the standard `SKILL.md` format and run across **Claude, GPT (Codex), Gemini (CLI & Antigravity), and Meta Muse**.
 
-### 1. Install via `npx` (`skills` CLI — Recommended)
+### 1. Install via `npx` (`skills` CLI — Claude, GPT/Codex, Gemini/Antigravity)
 
 No separate npm package publish is required—`npx skills` installs directly from this GitHub repository.
 
-**Install all 4 skills globally for Claude, GPT (Codex), Gemini (CLI/Antigravity), and Qwen at once:**
+**Install all 4 skills globally for Claude, GPT (Codex), and Gemini (CLI/Antigravity) at once:**
 
 ```bash
-npx -y skills add Jinhan-Han-Jeremy/ubiquitous-context-map -g -a claude-code codex gemini-cli antigravity qwen-code -s "*" --copy -y
+npx -y skills add Jinhan-Han-Jeremy/ubiquitous-context-map -g -a claude-code codex gemini-cli antigravity -s "*" --copy -y
 ```
 
 **Install per agent:**
 
-| Platform / Model | Agent ID | Global Install Command | Install Directory |
-|---|---|---|---|
-| **Claude** (Claude Code) | `claude-code` | `npx -y skills add Jinhan-Han-Jeremy/ubiquitous-context-map -g -a claude-code -s "*" --copy -y` | `~/.claude/skills/` |
-| **GPT** (OpenAI Codex CLI) | `codex` | `npx -y skills add Jinhan-Han-Jeremy/ubiquitous-context-map -g -a codex -s "*" --copy -y` | `~/.codex/skills/` |
-| **Gemini** (Gemini CLI & Antigravity) | `gemini-cli`, `antigravity` | `npx -y skills add Jinhan-Han-Jeremy/ubiquitous-context-map -g -a gemini-cli antigravity -s "*" --copy -y` | `~/.agents/skills/`, `~/.gemini/config/skills/` |
-| **Qwen** (Qwen Code CLI) | `qwen-code` | `npx -y skills add Jinhan-Han-Jeremy/ubiquitous-context-map -g -a qwen-code -s "*" --copy -y` | `~/.qwen/skills/` |
+| Platform / Model | Install Method | Install Directory |
+|---|---|---|
+| **Claude** (Claude Code) | `npx -y skills add Jinhan-Han-Jeremy/ubiquitous-context-map -g -a claude-code -s "*" --copy -y` | `~/.claude/skills/` |
+| **GPT** (OpenAI Codex CLI) | `npx -y skills add Jinhan-Han-Jeremy/ubiquitous-context-map -g -a codex -s "*" --copy -y` | `~/.codex/skills/` |
+| **Gemini** (Gemini CLI & Antigravity) | `npx -y skills add Jinhan-Han-Jeremy/ubiquitous-context-map -g -a gemini-cli antigravity -s "*" --copy -y` | `~/.agents/skills/`, `~/.gemini/config/skills/` |
+| **Meta Muse** (Muse / Muse Code) | Place `skills/<name>/SKILL.md` into your Muse workspace (`~/workspace/skills/<name>/SKILL.md`), or paste `SKILL.md` into Muse chat and ask it to save/remember the skill | `~/workspace/skills/` *(or `~/workspace/custom-skills/`)* |
 
 **Install English skills only (or Korean skills only):**
 
 ```bash
 # English only
-npx -y skills add Jinhan-Han-Jeremy/ubiquitous-context-map -g -a claude-code codex gemini-cli antigravity qwen-code -s ubiquitous-language-en bounded-contexts-and-context-map-en --copy -y
+npx -y skills add Jinhan-Han-Jeremy/ubiquitous-context-map -g -a claude-code codex gemini-cli antigravity -s ubiquitous-language-en bounded-contexts-and-context-map-en --copy -y
 
 # Korean only
-npx -y skills add Jinhan-Han-Jeremy/ubiquitous-context-map -g -a claude-code codex gemini-cli antigravity qwen-code -s ubiquitous-language-ko bounded-contexts-and-context-map-ko --copy -y
+npx -y skills add Jinhan-Han-Jeremy/ubiquitous-context-map -g -a claude-code codex gemini-cli antigravity -s ubiquitous-language-ko bounded-contexts-and-context-map-ko --copy -y
 ```
 
 > Omit `-g` to install only into the current project. Update later with `npx skills update -g`.
@@ -96,9 +96,9 @@ npx -y skills add Jinhan-Han-Jeremy/ubiquitous-context-map -g -a claude-code cod
 /plugin install living-documentation@pathcraft
 ```
 
-### 3. Use in Web Chat (ChatGPT, Claude.ai, Gemini Web, Qwen Chat) Without CLI
+### 3. Use in Web Chat (ChatGPT, Claude.ai, Gemini Web, Meta Muse Web/App) Without CLI
 
-Upload or attach the `SKILL.md` files to a **Custom GPT / Claude Project / Gemini Gem / Qwen instruction** (or directly in chat) along with your project description:
+Upload or attach the `SKILL.md` files to a **Custom GPT / Claude Project / Gemini Gem / Meta Muse chat** (in Muse, paste `SKILL.md` and tell it to remember the skill for future DDD tasks) along with your project description:
 - Step 1: `skills/ubiquitous-language-en/SKILL.md` *(Korean: `ubiquitous-language-ko/SKILL.md`)*
 - Step 2: `skills/bounded-contexts-and-context-map-en/SKILL.md` *(Korean: `bounded-contexts-and-context-map-ko/SKILL.md`)*
 
@@ -117,9 +117,9 @@ claude plugin validate .
 
 | Platform | Invocation |
 |---|---|
-| **Claude Code / Gemini CLI / Antigravity / Qwen Code** | Run `/ubiquitous-language-en` → `/bounded-contexts-and-context-map-en` (or prompt naturally by skill name) |
+| **Claude Code / Gemini CLI / Antigravity / Meta Muse** | Run `/ubiquitous-language-en` → `/bounded-contexts-and-context-map-en` (or prompt naturally by skill name) |
 | **GPT (OpenAI Codex CLI)** | Run `$ubiquitous-language-en` → `$bounded-contexts-and-context-map-en` (or reference the skill name in your prompt) |
-| **Web Chat (ChatGPT, Claude.ai, Gemini, Qwen)** | Attach `SKILL.md` and paste the Step 1 / Step 2 prompts with your project description *(outputs copy-ready Markdown when file tools are unavailable)* |
+| **Web Chat (ChatGPT, Claude.ai, Gemini, Meta Muse)** | Attach/paste `SKILL.md` and send the Step 1 / Step 2 prompts with your project description *(outputs copy-ready Markdown when file tools are unavailable)* |
 
 ### Step 1: Generate Ubiquitous Language, Domain Names & Aggregates
 ```text

@@ -2,7 +2,7 @@
 
 [English](README.md) | [한국어](README.ko.md) | [简体中文](README.zh-CN.md) | **繁體中文（台灣）** | [日本語](README.ja.md)
 
-一套基於領域驅動設計（DDD）的活文件（Living Documentation）Skill 工具包，協助團隊由 **通用語言（Ubiquitous Language）** 順暢推進至 **限界上下文（Bounded Context）** 與 **上下文映射（Context Map）**，讓文件隨程式碼庫持續演進而不脫節。支援 **Claude（Claude Code）、GPT（Codex）、Gemini（Gemini CLI · Antigravity）、Qwen（Qwen Code）** 與各大網頁版 AI 助手。
+一套基於領域驅動設計（DDD）的活文件（Living Documentation）Skill 工具包，協助團隊由 **通用語言（Ubiquitous Language）** 順暢推進至 **限界上下文（Bounded Context）** 與 **上下文映射（Context Map）**，讓文件隨程式碼庫持續演進而不脫節。支援 **Claude（Claude Code）、GPT（Codex）、Gemini（Gemini CLI · Antigravity）、Meta Muse（Muse · Muse Code）** 與各大網頁版 AI 助手。
 
 ## 兩步驟工作流一覽
 
@@ -47,24 +47,24 @@
 
 ## 安裝方式
 
-標準 `SKILL.md` 格式，完整支援 **Claude、GPT（Codex）、Gemini（CLI · Antigravity）、Qwen（Qwen Code）**。
+標準 `SKILL.md` 格式，完整支援 **Claude、GPT（Codex）、Gemini（CLI · Antigravity）、Meta Muse**。
 
-### 1. 透過 `npx`（`skills` CLI）一鍵安裝（推薦）
+### 1. 透過 `npx`（`skills` CLI）及各平台安裝（推薦）
 
-**一次安裝台灣繁體中文版至 Claude · GPT（Codex）· Gemini（CLI/Antigravity）· Qwen：**
+**一次安裝台灣繁體中文版至 Claude · GPT（Codex）· Gemini（CLI/Antigravity）：**
 
 ```bash
-npx -y skills add Jinhan-Han-Jeremy/ubiquitous-context-map -g -a claude-code codex gemini-cli antigravity qwen-code -s ubiquitous-language-zh-tw bounded-contexts-and-context-map-zh-tw --copy -y
+npx -y skills add Jinhan-Han-Jeremy/ubiquitous-context-map -g -a claude-code codex gemini-cli antigravity -s ubiquitous-language-zh-tw bounded-contexts-and-context-map-zh-tw --copy -y
 ```
 
-**各平台單獨安裝：**
+**各平台安裝方式：**
 
-| 平台／模型 | Agent ID | 全域安裝指令（繁體中文版） | 安裝目錄 |
-|---|---|---|---|
-| **Claude**（Claude Code） | `claude-code` | `npx -y skills add Jinhan-Han-Jeremy/ubiquitous-context-map -g -a claude-code -s ubiquitous-language-zh-tw bounded-contexts-and-context-map-zh-tw --copy -y` | `~/.claude/skills/` |
-| **GPT**（OpenAI Codex CLI） | `codex` | `npx -y skills add Jinhan-Han-Jeremy/ubiquitous-context-map -g -a codex -s ubiquitous-language-zh-tw bounded-contexts-and-context-map-zh-tw --copy -y` | `~/.codex/skills/` |
-| **Gemini**（Gemini CLI · Antigravity） | `gemini-cli`, `antigravity` | `npx -y skills add Jinhan-Han-Jeremy/ubiquitous-context-map -g -a gemini-cli antigravity -s ubiquitous-language-zh-tw bounded-contexts-and-context-map-zh-tw --copy -y` | `~/.agents/skills/`, `~/.gemini/config/skills/` |
-| **Qwen**（Qwen Code CLI） | `qwen-code` | `npx -y skills add Jinhan-Han-Jeremy/ubiquitous-context-map -g -a qwen-code -s ubiquitous-language-zh-tw bounded-contexts-and-context-map-zh-tw --copy -y` | `~/.qwen/skills/` |
+| 平台／模型 | 安裝指令或方法（繁體中文版） | 安裝目錄 |
+|---|---|---|
+| **Claude**（Claude Code） | `npx -y skills add Jinhan-Han-Jeremy/ubiquitous-context-map -g -a claude-code -s ubiquitous-language-zh-tw bounded-contexts-and-context-map-zh-tw --copy -y` | `~/.claude/skills/` |
+| **GPT**（OpenAI Codex CLI） | `npx -y skills add Jinhan-Han-Jeremy/ubiquitous-context-map -g -a codex -s ubiquitous-language-zh-tw bounded-contexts-and-context-map-zh-tw --copy -y` | `~/.codex/skills/` |
+| **Gemini**（Gemini CLI · Antigravity） | `npx -y skills add Jinhan-Han-Jeremy/ubiquitous-context-map -g -a gemini-cli antigravity -s ubiquitous-language-zh-tw bounded-contexts-and-context-map-zh-tw --copy -y` | `~/.agents/skills/`, `~/.gemini/config/skills/` |
+| **Meta Muse**（Muse · Muse Code） | 將 `skills/<技能名>/SKILL.md` 放入 Muse 工作區（`~/workspace/skills/<技能名>/SKILL.md`），或在 Muse 聊天視窗貼上 `SKILL.md` 並請它記住此 Skill | `~/workspace/skills/` *（或 `~/workspace/custom-skills/`）* |
 
 > 僅安裝於目前專案請移除 `-g`；要一次安裝全部語言請改用 `-s "*"`；後續更新執行 `npx skills update -g`。
 
@@ -74,7 +74,7 @@ npx -y skills add Jinhan-Han-Jeremy/ubiquitous-context-map -g -a claude-code cod
 /plugin install living-documentation@pathcraft
 ```
 
-### 3. 網頁版聊天免安裝使用（ChatGPT · Claude.ai · Gemini · Qwen Chat）
+### 3. 網頁版聊天免安裝使用（ChatGPT · Claude.ai · Gemini · Meta Muse 網頁／App）
 直接將對應 `SKILL.md` 上傳至 Custom GPT / Claude Project / Gemini Gem 或聊天視窗即可：
 - 第 1 步：`skills/ubiquitous-language-zh-tw/SKILL.md`
 - 第 2 步：`skills/bounded-contexts-and-context-map-zh-tw/SKILL.md`
@@ -83,7 +83,7 @@ npx -y skills add Jinhan-Han-Jeremy/ubiquitous-context-map -g -a claude-code cod
 
 | 平台 | 呼叫方式 |
 |---|---|
-| **Claude Code / Gemini CLI / Antigravity / Qwen Code** | 輸入 `/ubiquitous-language-zh-tw` → `/bounded-contexts-and-context-map-zh-tw` |
+| **Claude Code / Gemini CLI / Antigravity / Meta Muse** | 輸入 `/ubiquitous-language-zh-tw` → `/bounded-contexts-and-context-map-zh-tw` |
 | **GPT（OpenAI Codex CLI）** | 輸入 `$ubiquitous-language-zh-tw` → `$bounded-contexts-and-context-map-zh-tw` |
 | **網頁版聊天** | 附上 `SKILL.md` 並貼上下方兩步驟提示詞與專案說明 |
 

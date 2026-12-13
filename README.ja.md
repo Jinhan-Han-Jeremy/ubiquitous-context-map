@@ -2,7 +2,7 @@
 
 [English](README.md) | [한국어](README.ko.md) | [简体中文](README.zh-CN.md) | [繁體中文（台灣）](README.zh-TW.md) | **日本語**
 
-ドメイン駆動設計（DDD）の **ユビキタス言語（Ubiquitous Language）** から **境界づけられたコンテキスト（Bounded Context）**、**コンテキストマップ（Context Map）** までを段階的に生成し、コードベースと歩調を合わせて継続更新できる「生きているドキュメント（Living Documentation）」スキルパッケージです。**Claude（Claude Code）、GPT（Codex）、Gemini（Gemini CLI・Antigravity）、Qwen（Qwen Code）** および各種 Web チャットで利用できます。
+ドメイン駆動設計（DDD）の **ユビキタス言語（Ubiquitous Language）** から **境界づけられたコンテキスト（Bounded Context）**、**コンテキストマップ（Context Map）** までを段階的に生成し、コードベースと歩調を合わせて継続更新できる「生きているドキュメント（Living Documentation）」スキルパッケージです。**Claude（Claude Code）、GPT（Codex）、Gemini（Gemini CLI・Antigravity）、Meta Muse（Muse・Muse Code）** および各種 Web チャットで利用できます。
 
 ## 2 ステップ・ワークフロー概要
 
@@ -47,24 +47,24 @@ Step 1 で作成したユビキタス言語とドメイン名をもとに **`ter
 
 ## インストール方法
 
-標準 `SKILL.md` 形式のため、**Claude・GPT（Codex）・Gemini（CLI・Antigravity）・Qwen（Qwen Code）** すべてで動作します。
+標準 `SKILL.md` 形式のため、**Claude・GPT（Codex）・Gemini（CLI・Antigravity）・Meta Muse** すべてで動作します。
 
-### 1. `npx`（`skills` CLI）で一括インストール（推奨）
+### 1. `npx`（`skills` CLI）およびプラットフォーム別インストール（推奨）
 
-**Claude・GPT（Codex）・Gemini（CLI/Antigravity）・Qwen すべてに日本語版を一括インストール：**
+**Claude・GPT（Codex）・Gemini（CLI/Antigravity）に日本語版を一括インストール：**
 
 ```bash
-npx -y skills add Jinhan-Han-Jeremy/ubiquitous-context-map -g -a claude-code codex gemini-cli antigravity qwen-code -s ubiquitous-language-ja bounded-contexts-and-context-map-ja --copy -y
+npx -y skills add Jinhan-Han-Jeremy/ubiquitous-context-map -g -a claude-code codex gemini-cli antigravity -s ubiquitous-language-ja bounded-contexts-and-context-map-ja --copy -y
 ```
 
-**プラットフォーム別インストール：**
+**プラットフォーム別インストール方法：**
 
-| プラットフォーム / モデル | Agent ID | グローバルインストールコマンド（日本語版） | インストール先 |
-|---|---|---|---|
-| **Claude**（Claude Code） | `claude-code` | `npx -y skills add Jinhan-Han-Jeremy/ubiquitous-context-map -g -a claude-code -s ubiquitous-language-ja bounded-contexts-and-context-map-ja --copy -y` | `~/.claude/skills/` |
-| **GPT**（OpenAI Codex CLI） | `codex` | `npx -y skills add Jinhan-Han-Jeremy/ubiquitous-context-map -g -a codex -s ubiquitous-language-ja bounded-contexts-and-context-map-ja --copy -y` | `~/.codex/skills/` |
-| **Gemini**（Gemini CLI・Antigravity） | `gemini-cli`, `antigravity` | `npx -y skills add Jinhan-Han-Jeremy/ubiquitous-context-map -g -a gemini-cli antigravity -s ubiquitous-language-ja bounded-contexts-and-context-map-ja --copy -y` | `~/.agents/skills/`, `~/.gemini/config/skills/` |
-| **Qwen**（Qwen Code CLI） | `qwen-code` | `npx -y skills add Jinhan-Han-Jeremy/ubiquitous-context-map -g -a qwen-code -s ubiquitous-language-ja bounded-contexts-and-context-map-ja --copy -y` | `~/.qwen/skills/` |
+| プラットフォーム / モデル | インストール方法（日本語版） | インストール先 |
+|---|---|---|
+| **Claude**（Claude Code） | `npx -y skills add Jinhan-Han-Jeremy/ubiquitous-context-map -g -a claude-code -s ubiquitous-language-ja bounded-contexts-and-context-map-ja --copy -y` | `~/.claude/skills/` |
+| **GPT**（OpenAI Codex CLI） | `npx -y skills add Jinhan-Han-Jeremy/ubiquitous-context-map -g -a codex -s ubiquitous-language-ja bounded-contexts-and-context-map-ja --copy -y` | `~/.codex/skills/` |
+| **Gemini**（Gemini CLI・Antigravity） | `npx -y skills add Jinhan-Han-Jeremy/ubiquitous-context-map -g -a gemini-cli antigravity -s ubiquitous-language-ja bounded-contexts-and-context-map-ja --copy -y` | `~/.agents/skills/`, `~/.gemini/config/skills/` |
+| **Meta Muse**（Muse・Muse Code） | `skills/<スキル名>/SKILL.md` を Muse ワークスペース（`~/workspace/skills/<スキル名>/SKILL.md`）へ配置、または Muse チャットに `SKILL.md` を貼り付けて記憶させる | `~/workspace/skills/` *（または `~/workspace/custom-skills/`）* |
 
 > 現在のプロジェクトのみに入れる場合は `-g` を外してください。全言語版を一括導入する場合は `-s "*"` を指定します。更新は `npx skills update -g` で行えます。
 
@@ -74,7 +74,7 @@ npx -y skills add Jinhan-Han-Jeremy/ubiquitous-context-map -g -a claude-code cod
 /plugin install living-documentation@pathcraft
 ```
 
-### 3. Web チャット（ChatGPT・Claude.ai・Gemini・Qwen Chat）で CLI なし利用
+### 3. Web チャット（ChatGPT・Claude.ai・Gemini・Meta Muse Web/App）で CLI なし利用
 以下の `SKILL.md` を Custom GPT / Claude Project / Gemini Gem またはチャットに添付し、プロジェクト説明と一緒に送信してください：
 - Step 1：`skills/ubiquitous-language-ja/SKILL.md`
 - Step 2：`skills/bounded-contexts-and-context-map-ja/SKILL.md`
@@ -83,7 +83,7 @@ npx -y skills add Jinhan-Han-Jeremy/ubiquitous-context-map -g -a claude-code cod
 
 | プラットフォーム | 呼び出し方 |
 |---|---|
-| **Claude Code / Gemini CLI / Antigravity / Qwen Code** | `/ubiquitous-language-ja` → `/bounded-contexts-and-context-map-ja` を入力 |
+| **Claude Code / Gemini CLI / Antigravity / Meta Muse** | `/ubiquitous-language-ja` → `/bounded-contexts-and-context-map-ja` を入力 |
 | **GPT（OpenAI Codex CLI）** | `$ubiquitous-language-ja` → `$bounded-contexts-and-context-map-ja` を入力 |
 | **Web チャット** | `SKILL.md` を添付して下記 Step 1・Step 2 のプロンプトとプロジェクト説明を送信 |
 
