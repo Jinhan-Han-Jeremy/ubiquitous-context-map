@@ -1,23 +1,27 @@
 {
   "name": "living-documentation",
-  "version": "1.0.0",
-  "description": "Domain-Driven Design Ubiquitous Language and Living Glossary guide for Claude. Helps developers and domain experts build a shared vocabulary, embed it in classes, methods, and events, maintain a living glossary, and avoid naming anti-patterns. Ships with English and Korean skills.",
+  "version": "1.2.0",
+  "description": "Domain-Driven Design (DDD) 3-stage Living Documentation pipeline: Bounded Contexts (bounded-contexts-*), Context-Isolated Ubiquitous Language (ubiquitous-language-*), and Topology-Aware Context Maps (contexts-map-*). Ships with idiomatic English, Korean, Simplified Chinese, Traditional Chinese (Taiwan), and Japanese skills.",
   "author": {
     "name": "Jinhan Han (pathcraft - Path Creator)",
     "email": "hanjinhan89@gmail.com",
     "url": "https://github.com/Jinhan-Han-Jeremy"
   },
-  "homepage": "https://github.com/Jinhan-Han-Jeremy/living-documentation",
-  "repository": "https://github.com/Jinhan-Han-Jeremy/living-documentation",
+  "homepage": "https://github.com/Jinhan-Han-Jeremy/ubiquitous-context-map",
+  "repository": "https://github.com/Jinhan-Han-Jeremy/ubiquitous-context-map",
   "license": "MIT",
   "keywords": [
     "living-documentation",
-    "ubiquitous-language",
     "domain-driven-design",
     "ddd",
-    "glossary",
+    "bounded-contexts",
+    "ubiquitous-language",
+    "context-map",
+    "event-storming",
     "domain-modeling",
     "software-architecture",
-    "korean"
+    "korean",
+    "chinese",
+    "japanese"
   ]
 }

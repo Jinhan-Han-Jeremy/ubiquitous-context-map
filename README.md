@@ -1,144 +1,189 @@
-# Living Documentation (Ubiquitous Language & Context Map)
+# Living Documentation (Bounded Contexts · Ubiquitous Language · Context Map)
 
 **English** | [한국어](README.ko.md) | [简体中文](README.zh-CN.md) | [繁體中文（台灣）](README.zh-TW.md) | [日本語](README.ja.md)
 
-A Domain-Driven Design (DDD) Living Documentation skill package that helps teams progress cleanly from **Ubiquitous Language** to **Bounded Contexts** and **Context Mapping**, keeping documentation continuously aligned with the evolving codebase. Works across **Claude (Claude Code), GPT (Codex), Gemini (Gemini CLI & Antigravity), Meta Muse (Muse / Muse Code)**, and web chat assistants.
+A 3-stage Domain-Driven Design (DDD) **Living Documentation** skill toolkit that guides teams and AI coding agents from **Bounded Context Discovery (`bounded-contexts`) → Context-Isolated Ubiquitous Language (`ubiquitous-language`) → Topology-Aware Context Mapping (`contexts-map`)**, keeping architecture specs and code identifiers continuously synchronized.
 
-Domain experts, PMs, and developers share a single vocabulary for planning discussions, and then carry that exact vocabulary directly into domain boundaries and system architecture.
+Works out of the box across **Claude (Claude Code), GPT (OpenAI Codex), Gemini (Gemini CLI & Antigravity), Meta Muse (Muse & Muse Code)**, and web chat assistants (ChatGPT, Claude.ai, Gemini Web).
 
-## Two-Step Workflow at a Glance
+---
+
+## 1. When Should You Use These Skills?
+
+Reach for this toolkit in four high-leverage engineering moments:
+
+1. **Greenfield / MVP Kickoff (Right After Event Storming or PRD)**
+   - Lock down **1:1 top-level package structures (`1 Context = 1 Package = 1 DB Schema`), class/method/`Enum` names, TDD domain invariants, and inter-module contracts** before writing a single line of application code.
+2. **Before Dispatching Parallel Developers or Multi-Agent Coding Workflows**
+   - Prevent merge conflicts, overlapping table writes, and semantic drift when multiple engineers or AI subagents implement features concurrently.
+3. **Modularizing a Monolith or Breaking Up God Classes (`50-column User / Order`)**
+   - Carve clean domain boundaries out of an existing codebase (`Big Ball of Mud`), introduce Anti-Corruption Layers (`ACL`), and map legacy identifiers to domain-aligned names.
+4. **Eliminating PM–Domain–Engineering Translation Friction Over Time**
+   - Evolve your architecture docs incrementally as new features and policies arrive—preserving agreed terms, logging rationale in a Living Changelog, and flagging reverse-sync updates across files.
+
+---
+
+## 2. In What Order Are Outputs Generated? (3-Stage Pipeline)
+
+The pipeline enforces a strict causal order: **separate boundaries aggressively first (Step 1) → isolate each boundary's internal vocabulary 100% independently (Step 2) → wire up every inter-context edge with defensive contracts last (Step 3)**. All artifacts live under `terminology-manual/`.
 
 ```text
-[Step 1] Project description (+ Event Storming output recommended)
+[Input] Project description / PRD / Existing codebase (★ Event Storming output yields highest precision)
    │
-   ▼  ubiquitous-language-en / ubiquitous-language-ko
-   └─▶ terminology-manual/ubiquitous_language.md
-       (Ubiquitous Language, recommended domain names, Aggregates, Domain Events, etc.)
+   ▼  Step 1. bounded-contexts-en (Pipeline Stage 2: Aggressive Boundary Separation)
+   ├─▶ 📄 terminology-manual/bounded-contexts.md
+   │   • Splits boundaries via Pivot Events (★), Policy triggers, rates of change, and external dependencies
+   │   • 6-item specs: Subdomain tier, 1:1 package & DB schema ownership, Inbound/Outbound, Out of Scope
+   │   • Filters stateless reads into Inbound Queries so fake query events never pollute downstream stages
    │
-   ▼  bounded-contexts-and-context-map-en / bounded-contexts-and-context-map-ko
-[Step 2] terminology-manual/bounded-contexts-and-context-map-en.md
-       (Bounded Context boundaries, As-Is / To-Be Context Map, integration & translation rules)
+   ▼  Step 2. ubiquitous-language-en (Pipeline Stage 3: Per-Context Isolated Vocabulary)
+   ├─▶ 📄 terminology-manual/ubiquitous_language.md
+   │   • Automatically reads bounded-contexts.md to lock down 100% context-independent glossaries
+   │   • Core nouns (Aggregate/Entity/VO/Domain Service + exclusive attributes) → prevents God Classes
+   │   • Core verbs (Command / past-tense Domain Event), State Machines (Enum), and TDD Invariants
+   │   • 4-category cross-context overloaded-term comparison table & Open Questions for PM review
+   │
+   ▼  Step 3. contexts-map-en (Pipeline Stage 4: Defensive Integration & Context Mapping)
+   └─▶ 📄 terminology-manual/contexts-map.md
+       • Automatically reads both upstream docs to map every Upstream/Downstream (U/D) edge across 9 DDD patterns
+       • Topology-matched architecture: Distributed MSA (Broker·Outbox·DLQ·Saga) vs. Modular Monolith/Local DB (In-Process Bus·Local Outbox·Savepoint)
+       • Breaks cyclic sync calls between Core contexts, bans cross-schema FKs/JOINs (Weak IDs/snapshots), and outputs parser-safe Mermaid diagrams
 ```
 
-## Skills
+> **Shortcut Options**:
+> - For lightweight features or early glossary alignment, you can run **`ubiquitous-language-en` standalone**.
+> - Legacy 2-step all-in-one skills (`bounded-contexts-and-context-map-*`) remain included for teams wanting a single combined overview file.
 
-| Skill | Language | Input | Output |
-|---|---|---|---|
-| `ubiquitous-language-en` | English | Project description, PRD, or codebase *(including Event Storming output produces more precise results)* | `terminology-manual/ubiquitous_language.md` — Living Glossary, recommended domain names, Aggregates, Domain Events, and overloaded-term comparisons |
-| `ubiquitous-language-ko` | Korean (한국어) | 프로젝트 설명, PRD, 코드베이스 *(이벤트 스토밍 포함 시 더 정교하게 생성)* | `terminology-manual/ubiquitous_language.md` — Korean version of the above |
-| `bounded-contexts-and-context-map-en` | English | `ubiquitous_language.md` and finalized domain names (+ project context) | `terminology-manual/bounded-contexts-and-context-map-en.md` — Bounded Context specs, subdomain classification, and As-Is / To-Be Context Map across 9 DDD patterns |
-| `bounded-contexts-and-context-map-ko` | Korean (한국어) | `ubiquitous_language.md` 및 도메인 이름 목록 (+ 프로젝트 설명) | `terminology-manual/bounded-contexts-and-context-map-ko.md` — Korean version of the above |
-| `ubiquitous-language-zh-cn` / `bounded-contexts-and-context-map-zh-cn` | Simplified Chinese (简体中文) | Project description / Event Storming → `ubiquitous_language.md` | Mainland Chinese developer-idiomatic versions (`统一语言`, `限界上下文`, `防腐层`, etc.) |
-| `ubiquitous-language-zh-tw` / `bounded-contexts-and-context-map-zh-tw` | Traditional Chinese (繁體中文·台灣) | Project description / Event Storming → `ubiquitous_language.md` | Taiwanese developer-idiomatic versions (`通用語言`, `值物件`, `共享核心`, `程式碼庫`, etc.) |
-| `ubiquitous-language-ja` / `bounded-contexts-and-context-map-ja` | Japanese (日本語) | Project description / Event Storming → `ubiquitous_language.md` | Japanese developer-idiomatic versions (`ユビキタス言語`, `境界づけられたコンテキスト`, `腐敗防止層`, etc.) |
+---
 
-> All 5 language variants (`-en`, `-ko`, `-zh-cn`, `-zh-tw`, `-ja`) follow the same workflow and quality standards; only the language and regional engineering terminology differ.
+## 3. What Project Information Is Expected?
 
-## What Each Skill Produces
+Provide whatever artifacts you already have. **The skills never fabricate missing business rules**—they either ask **one consolidated batch of clarifying questions** or, if you say `"just proceed"`, tag inferences with `(Assumption)` and promote them to an **Open Questions** table.
 
-### 1. `ubiquitous-language` (Ubiquitous Language Generator)
-Given a project description (and ideally Event Storming results for higher precision), generates and maintains **`terminology-manual/ubiquitous_language.md`**:
-- **Living Glossary**: Shared business terms with clear definitions, actors, targets, preconditions, and examples.
-- **Recommended Domain Names & Aggregates**: Code-ready naming proposals for domain concepts, Aggregates, methods, and past-tense Domain Events.
-- **Overloaded Term Comparison**: Surfaces words that carry different meanings across contexts before they cause modeling bugs.
-- **Open Questions & Changelog**: Flags inferred details as `(Assumption)` for team alignment and tracks terminology changes over time.
-
-### 2. `bounded-contexts-and-context-map` (Bounded Contexts & Context Map Generator)
-Takes the Ubiquitous Language and domain names produced in Step 1 to generate and maintain **`terminology-manual/bounded-contexts-and-context-map-en.md`**:
-- **Bounded Context Discovery**: Establishes explicit boundaries using subdomain classification (`Core` / `Supporting` / `Generic`), semantic conflicts, write authority, and rate of change.
-- **Context Specifications**: Documents each context's owned Aggregates, inbound/outbound events, and responsibility boundaries.
-- **As-Is & To-Be Context Maps**: Classifies relationships across the 9 DDD Context Mapping patterns (`ACL`, `OHS/PL`, `Customer-Supplier`, `Shared Kernel`, `Conformist`, `Partnership`, `Separate Ways`, `Big Ball of Mud`) based on team power asymmetry, coordination cost, and core domain pollution risk — complete with Mermaid diagrams and integration rules.
-- **Bidirectional Sync**: Proposes corresponding updates to `ubiquitous_language.md` whenever contexts are split, merged, or renamed.
-
-## Installation
-
-These skills follow the standard `SKILL.md` format and run across **Claude, GPT (Codex), Gemini (CLI & Antigravity), and Meta Muse**.
-
-### 1. Install via `npx` (`skills` CLI — Claude, GPT/Codex, Gemini/Antigravity)
-
-No separate npm package publish is required—`npx skills` installs directly from this GitHub repository.
-
-**Install all 4 skills globally for Claude, GPT (Codex), and Gemini (CLI/Antigravity) at once:**
-
-```bash
-npx -y skills add Jinhan-Han-Jeremy/ubiquitous-context-map -g -a claude-code codex gemini-cli antigravity -s "*" --copy -y
-```
-
-**Install per agent:**
-
-| Platform / Model | Install Method | Install Directory |
+| Input Tier | What to Provide | How the Skill Responds |
 |---|---|---|
-| **Claude** (Claude Code) | `npx -y skills add Jinhan-Han-Jeremy/ubiquitous-context-map -g -a claude-code -s "*" --copy -y` | `~/.claude/skills/` |
-| **GPT** (OpenAI Codex CLI) | `npx -y skills add Jinhan-Han-Jeremy/ubiquitous-context-map -g -a codex -s "*" --copy -y` | `~/.codex/skills/` |
-| **Gemini** (Gemini CLI & Antigravity) | `npx -y skills add Jinhan-Han-Jeremy/ubiquitous-context-map -g -a gemini-cli antigravity -s "*" --copy -y` | `~/.agents/skills/`, `~/.gemini/config/skills/` |
-| **Meta Muse** (Muse / Muse Code) | Place `skills/<name>/SKILL.md` into your Muse workspace (`~/workspace/skills/<name>/SKILL.md`), or paste `SKILL.md` into Muse chat and ask it to save/remember the skill | `~/workspace/skills/` *(or `~/workspace/custom-skills/`)* |
+| **Highest Precision (Recommended)** | **Event Storming Output** (full domain event pool, pivot events `★`, automated policies `A → B`, rule clusters/Aggregates, state tables, open issues) | **Generates full draft immediately with zero extra questions**, migrating every `?`, `Unknown`, and `(Assumption)` into Open Questions |
+| **Freeform Chat / PRD** | Share as much of these **5 essentials** as you know:<br>1. **Product Purpose & Core Flows**: Who faces what problem + 1–3 end-to-end scenarios<br>2. **Actors & Policy Owners**: User roles, operators, AI/automated actors, and team structure (multi-team vs. solo/small team)<br>3. **Key Lifecycle States & Rules**: Stages core objects pass through and non-negotiable invariants<br>4. **External Systems & Deployment Topology**: 3rd-party APIs/files/legacy systems + **Distributed MSA vs. Modular Monolith / Local Single DB**<br>5. **Pain Points & Confusing Words**: Terms that mean different things across workflows, release bottlenecks, or cascading failures | Extracts everything already answered and asks **only missing critical items in one batch** |
+| **Existing Codebase** | Point to your repository or `src/` + DB schema directories | Scans packages, entities, tables, and API clients first, contrasting legacy anti-patterns directly in Section 7-2 |
 
-**Install English skills only (or Korean skills only):**
+---
+
+## 4. Supported Languages (Idiomatic Regional Engineering Terminology)
+
+Every locale is crafted using authentic DDD and software engineering terminology used by practitioners in that region—not literal machine translation.
+
+| Locale | Step 1: Boundaries | Step 2: Isolated Language | Step 3: Context Map | Regional Developer Terminology Highlights |
+|---|---|---|---|---|
+| **English (`-en`)** | `bounded-contexts-en` | `ubiquitous-language-en` | `contexts-map-en` | `Bounded Context`, `Ubiquitous Language`, `Aggregate`, `Domain Service`, `ACL`, `OHS/PL`, `Invariants` |
+| **한국어 (`-ko`)** | `bounded-contexts-ko` | `ubiquitous-language-ko` | `contexts-map-ko` | 바운디드 컨텍스트, 유비쿼터스 언어, 애그리거트, 도메인 서비스, 부패 방지 계층(`ACL`), 불변식 |
+| **简体中文 (`-zh-cn`)** | `bounded-contexts-zh-cn` | `ubiquitous-language-zh-cn` | `contexts-map-zh-cn` | Mainland Chinese (`统一语言`, `限界上下文`, `聚合`, `值对象`, `枚举`, `防腐层`, `共享内核`, `代码库`, `单测`) |
+| **繁體中文 (`-zh-tw`)** | `bounded-contexts-zh-tw` | `ubiquitous-language-zh-tw` | `contexts-map-zh-tw` | Taiwanese Engineering (`通用語言`, `限界上下文`, `值物件`, `列舉`, `防腐層`, `共享核心`, `程式碼庫`, `單元測試`) |
+| **日本語 (`-ja`)** | `bounded-contexts-ja` | `ubiquitous-language-ja` | `contexts-map-ja` | Japanese Evans/Vernon (`ユビキタス言語`, `境界づけられたコンテキスト`, `集約`, `値オブジェクト`, `腐敗防止層`) |
+
+---
+
+## 5. Installation
+
+### 1) Install via `npx` (`skills` CLI — Recommended)
 
 ```bash
-# English only
-npx -y skills add Jinhan-Han-Jeremy/ubiquitous-context-map -g -a claude-code codex gemini-cli antigravity -s ubiquitous-language-en bounded-contexts-and-context-map-en --copy -y
+# Install all languages globally across Claude Code, Codex, Gemini CLI, and Antigravity
+npx -y skills add Jinhan-Han-Jeremy/ubiquitous-context-map -g -a claude-code codex gemini-cli antigravity -s "*" --copy -y
 
-# Korean only
-npx -y skills add Jinhan-Han-Jeremy/ubiquitous-context-map -g -a claude-code codex gemini-cli antigravity -s ubiquitous-language-ko bounded-contexts-and-context-map-ko --copy -y
+# Or install only the English 3-skill pipeline
+npx -y skills add Jinhan-Han-Jeremy/ubiquitous-context-map -g -a claude-code codex gemini-cli antigravity -s bounded-contexts-en ubiquitous-language-en contexts-map-en --copy -y
 ```
 
-> Omit `-g` to install only into the current project. Update later with `npx skills update -g`.
+| Platform / Agent | Install Command (English 3-Skill Example) | Target Directory |
+|---|---|---|
+| **Claude** (Claude Code) | `npx -y skills add Jinhan-Han-Jeremy/ubiquitous-context-map -g -a claude-code -s bounded-contexts-en ubiquitous-language-en contexts-map-en --copy -y` | `~/.claude/skills/` |
+| **GPT** (OpenAI Codex CLI) | `npx -y skills add Jinhan-Han-Jeremy/ubiquitous-context-map -g -a codex -s bounded-contexts-en ubiquitous-language-en contexts-map-en --copy -y` | `~/.codex/skills/` |
+| **Gemini** (Gemini CLI & Antigravity) | `npx -y skills add Jinhan-Han-Jeremy/ubiquitous-context-map -g -a gemini-cli antigravity -s bounded-contexts-en ubiquitous-language-en contexts-map-en --copy -y` | `~/.agents/skills/`, `~/.gemini/config/skills/` |
+| **Meta Muse** (Muse / Muse Code) | Copy `skills/<name>/SKILL.md` into `~/workspace/skills/<name>/SKILL.md`, or paste `SKILL.md` into Muse chat and ask it to remember the skill | `~/workspace/skills/` *(or `~/workspace/custom-skills/`)* |
 
-### 2. Install as a Claude Code Plugin
+> Omit `-g` for project-local installation. Run `npx skills update -g` anytime to update.
 
-**From the Claude plugin directory** (once listed): search for `living-documentation` and install it.
-
-**From this repository** in Claude Code:
+### 2) Install as a Claude Code Plugin
 
 ```text
 /plugin marketplace add Jinhan-Han-Jeremy/ubiquitous-context-map
 /plugin install living-documentation@pathcraft
 ```
 
-### 3. Use in Web Chat (ChatGPT, Claude.ai, Gemini Web, Meta Muse Web/App) Without CLI
+### 3) Use in Web Chat (ChatGPT · Claude.ai · Gemini Web · Meta Muse Web/App)
 
-Upload or attach the `SKILL.md` files to a **Custom GPT / Claude Project / Gemini Gem / Meta Muse chat** (in Muse, paste `SKILL.md` and tell it to remember the skill for future DDD tasks) along with your project description:
-- Step 1: `skills/ubiquitous-language-en/SKILL.md` *(Korean: `ubiquitous-language-ko/SKILL.md`)*
-- Step 2: `skills/bounded-contexts-and-context-map-en/SKILL.md` *(Korean: `bounded-contexts-and-context-map-ko/SKILL.md`)*
+Attach or paste `skills/bounded-contexts-en/SKILL.md` → `skills/ubiquitous-language-en/SKILL.md` → `skills/contexts-map-en/SKILL.md` into a Custom GPT, Claude Project, Gemini Gem, or chat thread alongside the example prompts below.
 
-### 4. Local Testing (from a cloned repository)
+---
 
-```bash
-git clone https://github.com/Jinhan-Han-Jeremy/ubiquitous-context-map.git
-cd ubiquitous-context-map
-claude --plugin-dir .
-claude plugin validate .
+## 6. Copy-Paste Example Prompts
+
+> **Invocation Prefix by Agent**:
+> - **Claude Code / Gemini CLI / Antigravity / Meta Muse**: `/skill-name` (e.g., `/bounded-contexts-en`)
+> - **OpenAI Codex CLI**: `$skill-name` (e.g., `$bounded-contexts-en`)
+
+### A. Standard 3-Stage Pipeline (With Event Storming or Detailed PRD)
+
+**Step 1 — Discover Bounded Contexts & 1:1 Physical Isolation (`bounded-contexts.md`)**
+```text
+/bounded-contexts-en
+Based on the project description and Event Storming output below, aggressively separate our
+Bounded Contexts using pivot events, policy triggers, rates of change, and external dependencies,
+and generate terminology-manual/bounded-contexts.md.
+(Deployment topology: modular monolith on PostgreSQL / or distributed microservices)
+
+[Paste project description & Event Storming output here]
 ```
 
-## Usage
-
-### How to Invoke by Platform
-
-| Platform | Invocation |
-|---|---|
-| **Claude Code / Gemini CLI / Antigravity / Meta Muse** | Run `/ubiquitous-language-en` → `/bounded-contexts-and-context-map-en` (or prompt naturally by skill name) |
-| **GPT (OpenAI Codex CLI)** | Run `$ubiquitous-language-en` → `$bounded-contexts-and-context-map-en` (or reference the skill name in your prompt) |
-| **Web Chat (ChatGPT, Claude.ai, Gemini, Meta Muse)** | Attach/paste `SKILL.md` and send the Step 1 / Step 2 prompts with your project description *(outputs copy-ready Markdown when file tools are unavailable)* |
-
-### Step 1: Generate Ubiquitous Language, Domain Names & Aggregates
+**Step 2 — Lock Down Context-Isolated Ubiquitous Language & TDD Invariants (`ubiquitous_language.md`)**
 ```text
 /ubiquitous-language-en
-Build our living glossary, recommended domain names, and aggregates into
-terminology-manual/ubiquitous_language.md from this project description and Event Storming output.
+Read terminology-manual/bounded-contexts.md and our Event Storming spec, and define each Context's
+nouns (Aggregate/Entity/VO/Domain Service), verbs (Command/Domain Event), state machines (Enum),
+exclusive attributes, and TDD invariants independently in terminology-manual/ubiquitous_language.md.
 ```
 
-### Step 2: Generate Bounded Contexts & Context Map
+**Step 3 — Generate Context Map & Defensive Integration Contracts (`contexts-map.md`)**
 ```text
-/bounded-contexts-and-context-map-en
-Read terminology-manual/ubiquitous_language.md and the domain names to define
-our Bounded Contexts and As-Is / To-Be Context Map.
+/contexts-map-en
+Read terminology-manual/bounded-contexts.md and terminology-manual/ubiquitous_language.md to map
+every Upstream/Downstream edge, 9 DDD patterns (OHS/PL, ACL, etc.), topology-matched resilience rules,
+boundary guardrails, and Mermaid diagrams into terminology-manual/contexts-map.md.
 ```
 
-## Privacy
+---
 
-This plugin contains only instructions (Markdown). It runs no code, makes no network requests, and collects, stores, or transmits no data. See [PRIVACY.md](PRIVACY.md).
+### B. Scenario-Specific Prompts
 
-## License
+**Scenario 1 — Early Product Idea (Fast Draft with Explicit Assumptions)**
+```text
+/bounded-contexts-en
+We are building a B2B equipment rental & maintenance marketplace: owners list heavy machinery,
+contractors book rentals with security deposits, inspectors log pre/post-rental damage checks,
+and automated payouts settle 3 days after return. Solo team modular monolith on Postgres.
+Just proceed and flag any unconfirmed policies as (Assumption) under Open Questions.
+```
+
+**Scenario 2 — Refactoring an Existing Tangled Monolith**
+```text
+/bounded-contexts-en
+Scan our domain modules under src/ and our database schema, diagnose coupling bottlenecks,
+and generate terminology-manual/bounded-contexts.md for a clean modular monolith split.
+```
+*(Follow with `/ubiquitous-language-en` to map legacy class/method anti-patterns directly to clean domain identifiers.)*
+
+**Scenario 3 — Incremental Update When Adding a New Feature**
+```text
+/bounded-contexts-en
+Keep our existing terminology-manual/ specs intact and evaluate a new "Partner Referral Commission & Payout"
+feature. Decide whether it belongs in an existing Context or a new Bounded Context, update bounded-contexts.md,
+and list the sync updates needed for ubiquitous_language.md and contexts-map.md.
+```
+
+---
+
+## Privacy & License
+
+This package contains pure Markdown instructions (`SKILL.md`) only. It executes no code, makes no network requests, and collects no user data. See [PRIVACY.md](PRIVACY.md).
 
 [MIT](LICENSE) © 2026 Jinhan Han (pathcraft - Path Creator)

@@ -45,7 +45,7 @@ Determine the input format first to avoid unnecessary back-and-forth.
 1. **Core Capabilities**: What are the main business workflows, and which capability is the competitive edge (`Core`)?
 2. **Team Ownership**: How many teams (or a solo/small single team) build and operate the system, and who owns policy decisions?
 3. **External Systems & Legacy**: Which third-party services (payment gateways, auth, Slack/Discord, government APIs) or legacy systems must integrate?
-4. **Write Authority & Data Flow**: Which areas own writes (source of truth), and which downstream areas consume events/data for reporting, billing, or notifications?
+4. **Write Authority & Operational Profiles**: Which areas own writes (source of truth) vs. downstream consumption (reporting, billing, notifications), and where do traffic load, release cadence, or security/compliance tiers diverge?
 5. **Current Pain Points**: Where do term conflicts, deployment bottlenecks, legacy pollution, or cascading regressions occur?
 
 ---
@@ -71,18 +71,19 @@ List business settings lightly using **only Item 1 (Subdomain & Single Core Purp
 **Default to merging.** Evaluate Stage 1 candidates through the 3 signals and sizing gate below to finalize Bounded Contexts.
 
 #### 1) 3 Boundary Signals
-1. **Linguistic Signals** — *Model & Vocabulary Separation*
-   - The same term carries different meanings or attributes across areas (e.g., `if type == ...` branching or unused fields piling up).
+1. **Linguistic Signals** — *Semantics, Lifecycle & Rules Separation*
+   - The same term carries different **attributes, states (lifecycles), or business rules (invariants)** across areas (e.g., `if type == ...` branching or unused fields piling up).
    - Communication between groups requires mental translation ("When you say X, do you mean Y?").
    - A core concept in one area has no analog in another.
-2. **Organizational & Actor Signals** — *Ownership & Responsibility Separation*
-   - An actor hands off a work object to a different owner or operational stage (Handoff).
-   - Different teams/departments own distinct processes, vocabulary, and release cycles.
-   - Regulatory or security compliance differs (e.g., PCI for payments vs. HIPAA for health data).
-3. **Technical & Data-Flow Signals** — *Write Authority, I/O & Fault Isolation*
-   - Data's purpose shifts fundamentally after a Pivotal Event (e.g., moving from transactional writes to analytics, visualization, billing, or notifications).
-   - External API, file-system, or third-party failures must be isolated from core workflows.
-   - Storage models (Relational / Document / Event Store), consistency levels (Strong vs. Eventual), or volatility (rate of change) diverge sharply.
+2. **Organizational & Cognitive Signals** — *Authority, Actors & Cognitive Load Separation*
+   - **Policy Ownership**: Different teams, departments, or stakeholders hold decision-making authority over business rules.
+   - **Actor Handoff**: An actor hands off a work object to a different owner or operational stage.
+   - **Cognitive Load Limit**: The combined concepts and invariants exceed what a single team or individual developer can safely hold in mind and evolve together. *(For solo/small single-team projects, use this criterion in place of team count.)*
+3. **Technical & Operational Signals** — *Consistency, Load, Deployment & Security Separation*
+   - **Transaction Consistency & Data-Purpose Shift**: Strong ACID write sources diverge from downstream read/visualization/billing/notification areas after a Pivotal Event (Eventual Consistency).
+   - **Traffic & Scaling Profile**: Workload patterns diverge sharply (e.g., read-heavy bursts vs. write-intensive mutations, real-time APIs vs. async batch jobs).
+   - **Deployment Cadence & Fault Isolation**: Release/change frequencies differ markedly, or external API, file-system, and third-party failures must be isolated from core workflows.
+   - **Security/Compliance Tier & Storage Fit**: Access control, encryption, or regulatory tiers (e.g., PCI, HIPAA/privacy) or storage models (Relational / Document / Event Store) differ.
 
 #### 2) Hard-Stop Merge Rules (If ANY is YES, Do Not Split)
 - **Single ACID Transaction Required**: A and B must succeed or roll back atomically in one transaction.
@@ -92,7 +93,7 @@ List business settings lightly using **only Item 1 (Subdomain & Single Core Purp
 
 #### 3) Split Approval Rules (Apply Only After Passing Hard-Stop Merge Rules)
 - **Standalone Split**: Split immediately if there is a **clear linguistic conflict** (same word, different semantics/fields) OR the area stands on its own as an independent product/capability.
-- **Convergent Signal Split**: Even without sharp term conflict, split if **2 or more signals** across Organizational/Actor and Technical/Data-Flow converge at the same seam.
+- **Convergent Signal Split**: Even without sharp term conflict, split if **2 or more signals** across Organizational/Cognitive and Technical/Operational converge at the same seam.
 - Otherwise, merge into the owning Context and record a one-line rationale.
 
 #### 4) Size Guardrails (Final Sanity Check)
@@ -106,10 +107,10 @@ Carry forward each finalized Context's **Item 1 (Strategic Classification & Purp
 
 | Item | Criteria | Signal Source |
 |---|---|---|
-| **2. Owner & Stakeholders** | Policy decision-maker, owning team/role, impacted stakeholders, and compliance/security requirements | Organizational & Actor |
-| **3. Ubiquitous Language & Write Authority** | Core terms valid inside this boundary and entities/data for which this Context holds exclusive write authority (Source of Truth) | Linguistic + Technical |
-| **4. Core Behaviors & I/O Contracts** | • **Inbound**: Primary Commands and Queries handled<br>• **Outbound**: Domain Events published and APIs exposed | Technical & Data-Flow |
-| **5. Out of Scope** | Adjacent responsibilities explicitly excluded and delegated to other Contexts | Linguistic + Organizational |
+| **2. Owner & Stakeholders** | Policy decision-maker, owning team/role, impacted stakeholders, and compliance/security requirements | Organizational & Cognitive |
+| **3. Ubiquitous Language & Write Authority** | Core terms valid inside this boundary and entities/data for which this Context holds exclusive write authority (Source of Truth) | Linguistic + Technical & Operational |
+| **4. Core Behaviors & I/O Contracts** | • **Inbound**: Primary Commands and Queries handled<br>• **Outbound**: Domain Events published and APIs exposed | Technical & Operational |
+| **5. Out of Scope** | Adjacent responsibilities explicitly excluded and delegated to other Contexts | Linguistic + Organizational & Cognitive |
 
 ---
 
